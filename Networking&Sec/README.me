@@ -1,0 +1,171 @@
+# Enterprise Network Lab – Full Packet Tracer Topology
+
+This lab is a complete enterprise network simulation built in Cisco Packet Tracer.  
+It includes routing, switching, redundancy, wireless, DHCP, DNS, NAT/PAT, security features, and network services.
+
+Designed as a real multi-site corporate environment with VLAN segmentation, inter-VLAN routing, dynamic routing protocols, WAN links, high availability and network security controls.
+
+---
+
+## 📌 Topology Overview
+
+The network contains the following building blocks:
+
+- **Core layer**: 2 multilayer switches (MSD1, MSD2)
+- **Distribution & Access layer**: SW1A1, SW1A2, SWA3, SW4A
+- **Routers**: 2 edge routers connected to the internet
+- **Wireless**: WLC + APs
+- **Servers**: DHCP, DNS, Syslog, SNMP, FTP/TFTP server
+- **Clients**: PCs, IP Phones, etc.
+- **WAN Links**: GRE/IPsec-ready links between sites
+- **High Availability**: HSRP on core switches
+
+The network is divided into several subnets and VLANs (A/B/C/D zones), each with its own IP address scheme.
+
+---
+
+## 📌 Features Implemented
+
+### 🟦 Layer 2 – Switching
+- VLAN creation and segmentation  
+- VTP / DTP configuration  
+- Trunking (802.1Q)  
+- STP, RSTP (Rapid Spanning Tree)  
+- EtherChannel (LACP / PAGP)  
+- BPDU Guard / PortFast / RootGuard  
+- Dynamic ARP Inspection (DAI)  
+- Port-security (sticky MAC, violation modes)
+
+---
+
+### 🟧 Layer 3 – Routing
+- Inter-VLAN routing on multilayer switches  
+- Static routes  
+- Default routes  
+- OSPF (multi-area)  
+- EIGRP  
+- HSRP redundancy between MSD1 & MSD2  
+- GRE tunnel configuration (site-to-site)  
+- IPsec readiness (crypto maps or tunnel-mode GRE)
+
+---
+
+### 🟩 Network Services
+- DHCP (multiple scopes)  
+- DNS service  
+- NTP (time synchronization across the network)  
+- Syslog server  
+- SNMP monitoring  
+- CDP & LLDP neighbor discovery  
+- SSH access (v2)  
+- FTP / TFTP for config backups  
+- QoS classification & marking  
+- ACLs:
+  - Standard ACLs
+  - Extended ACLs
+  - Port-based security ACLs (VLAN ACLs if needed)
+
+---
+
+## 📌 Addressing Plan
+
+All details are included inside the lab (right side notes).  
+The topology includes multiple subnets:
+
+- **192.168.1.0/24** → Admin + Wireless + Phones  
+- **192.168.1.8/30** → Point-to-point links  
+- **192.168.1.12/29** → PC segment  
+- **192.168.1.20/30** → Server segment  
+- **192.168.1.24/30** → Core interconnect  
+- **192.168.1.28/30**, etc.
+
+Broadcast addresses, host ranges and device IPs are all listed inside the topology.
+
+---
+
+## 📌 Security Implementations
+
+- SSH-only management access  
+- Console + VTY passwords  
+- AAA model (local)  
+- Port-security (sticky MAC, restrict/shutdown)  
+- Dynamic ARP Inspection  
+- DHCP Snooping  
+- BPDU Guard  
+- ACLs restricting management VLAN and server VLAN  
+- Basic firewall behavior via extended ACLs  
+- IPSec-ready tunnel template
+
+---
+
+## 📌 Wireless Components
+
+- WLC configured  
+- APs joined to WLC  
+- DHCP for wireless clients  
+- WPA2 security applied  
+- IP phones and wireless clients integrated with VLANs
+
+---
+
+## 📌 Redundancy & High Availability
+
+- Dual-core design (MSD1 + MSD2)  
+- HSRP with synchronized failover  
+- EtherChannel for LACP/PAGP redundancy  
+- RSTP convergence <2 seconds  
+- VRRP-compatible design (optional)
+
+---
+
+## 📌 Troubleshooting & Monitoring Tools Used
+
+- `ping` / `traceroute`  
+- CDP / LLDP  
+- Syslog monitoring  
+- SNMP v2/v3 (monitoring)  
+- IPv4 routing table checks  
+- `show spanning-tree`  
+- `show etherchannel summary`  
+- ACL hit counters  
+- DHCP bindings  
+
+---
+
+## 📌 Future Improvements (planned)
+
+- Add full GRE + IPsec tunnel configuration  
+- Add SDN simulation (Cisco APIC-EM style)  
+- JSON/YAML export for network automation tests  
+- Integrate Ansible templates for auto-config  
+- Terraform-style network descriptions  
+- Puppet/Chef examples for config automation  
+- QoS advanced queuing (LLQ/CBWFQ)
+
+---
+
+## 📌 Files
+
+- `enterprise_lab.pkt` → Full network topology  
+- `README.md` → Documentation (this file)
+
+---
+
+## 📌 Skills Demonstrated
+
+- Enterprise network design  
+- CCNA + CCNP-level routing/switching  
+- Network security  
+- Wireless infrastructure  
+- High availability  
+- Troubleshooting  
+- Automation-ready design  
+- End-to-end understanding of LAN/WAN
+
+---
+
+## 📌 Author
+
+**hamudi**  
+GitHub: *github.com/hamudimudi*  
+Focus: Networking, Security, Python Automation  
